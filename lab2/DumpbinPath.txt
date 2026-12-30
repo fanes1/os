@@ -1,0 +1,9 @@
+"D:\Program FilesMVS2022Comm\VC\Tools\MSVC\14.44.35207\bin\Hostx86\x86\dumpbin.exe"
+/HEADERS /EXPORTS /IMPORTS /SUMMARY
+
+The folder from which the application loaded.
+The system folder. Use the GetSystemDirectory function to retrieve the path of this folder.
+The 16-bit system folder. There's no function that obtains the path of this folder, but it is searched.
+The Windows folder. Use the GetWindowsDirectory function to get the path of this folder.
+The current folder.
+The directories that are listed in the PATH environment variable. 

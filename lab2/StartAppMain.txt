@@ -1,0 +1,37 @@
+TITLE Script for starting Main Application
+setlocal
+path
+pause
+
+set WOS25="D:\OS25"
+REM set ros25
+set WMainCurrDir="D:\OS25\slnStartApp\Main\" &::%ROS25%\slnStartApp\Main\
+
+set /A "WisFolderForDLL=0" &::0 or 1 or 2 or 3
+
+set WFolderForDLL="D:\OS25\AllDLL"
+set WAppMain="D:\OS25\slnStartApp\Debug\Main.exe"
+set W
+pause
+
+IF %WisFolderForDLL% EQU 0 (start "App Main" /D %WMainCurrDir% /MAX /NORMAL /WAIT  %WAppMain% %WisFolderForDLL% & goto LEXIT) 
+:: DLLs in the Folder of the Main Module, %WisFolderForDLL% EQU 0
+
+IF %WisFolderForDLL% EQU 1 (start "App Main" /D %WMainCurrDir% /MAX /NORMAL /WAIT /B %WAppMain% %WisFolderForDLL% & goto LEXIT)
+:: DLLs in the Current Directory of the Main Module, %WisFolderForDLL% EQU 1
+
+IF %WisFolderForDLL% EQU 2 (start "App Main" /D %WMainCurrDir% /MAX /NORMAL /WAIT /B %WAppMain% %WisFolderForDLL% %WFolderForDLL% & goto LEXIT)
+:: DLLs in the %WFolderForDLL% attached to PATH, %WisFolderForDLL% EQU 2
+
+IF %WisFolderForDLL% EQU 3 (
+start "App Main" /D %WMainCurrDir% /MAX /NORMAL /WAIT /B %WAppMain% %WisFolderForDLL% %WFolderForDLL% & goto LEXIT
+) else (ECHO  The variable WisFolderForDLL is Invalid.)
+:: DLLs in the %WFolderForDLL% set up by means SetDllDirectoryA, %WisFolderForDLL% EQU 3
+
+:LEXIT
+ECHO Script for starting Main Applicationfinished finished...
+
+
+pause
+EXIT
+
